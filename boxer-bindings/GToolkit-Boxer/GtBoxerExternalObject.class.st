@@ -6,7 +6,7 @@ Class {
 
 { #category : #'library path' }
 GtBoxerExternalObject class >> ffiLibrary [
-	^ GtBoxerLibrary
+	^ self subclassResponsibility
 ]
 
 { #category : #finalization }
@@ -127,7 +127,7 @@ GtBoxerExternalObject class >> warning: aMessageBlock [
 
 { #category : #'library path' }
 GtBoxerExternalObject >> ffiLibrary [
-	^ self class ffiLibrary
+	^ self class ffiLibrary asFFILibrary
 ]
 
 { #category : #initialization }
