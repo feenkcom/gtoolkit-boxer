@@ -1,7 +1,7 @@
 Class {
 	#name : #GtExternalEnumeration,
 	#superclass : #FFIExternalEnumeration,
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #'enum declaration' }
@@ -40,9 +40,7 @@ GtExternalEnumeration class >> initialize [
 	self initializeEnumeration.
 	representationType := self externalType.
 	
-	Author
-		useAuthor: 'UFFI'
-		during: [ self rebuildEnumAccessors ]
+	self rebuildEnumAccessors
 ]
 
 { #category : #'enum declaration' }

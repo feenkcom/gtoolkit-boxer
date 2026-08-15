@@ -1,7 +1,7 @@
 Class {
 	#name : #GtArrayBoxU8,
 	#superclass : #GtArrayBox,
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #'private - ffi' }

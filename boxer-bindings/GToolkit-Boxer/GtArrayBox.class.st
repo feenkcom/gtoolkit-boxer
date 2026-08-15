@@ -1,7 +1,7 @@
 Class {
 	#name : #GtArrayBox,
 	#superclass : #GtExternalLibraryBox,
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #converting }

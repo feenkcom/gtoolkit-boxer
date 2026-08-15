@@ -6,7 +6,7 @@ Class {
 	#instVars : [
 		'library'
 	],
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #'library path' }
