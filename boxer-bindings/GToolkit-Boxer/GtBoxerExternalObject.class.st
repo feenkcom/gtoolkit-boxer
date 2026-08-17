@@ -154,8 +154,8 @@ GtBoxerExternalObject >> release [
 GtBoxerExternalObject >> transferOwnership [
 	| newCopy |
 	
-	newCopy := self class
-		fromHandle: self getHandle copy.
+	newCopy := self shallowCopy 
+		setHandle: self getHandle copy.
 	self getHandle beNull.
 	^ newCopy
 ]
