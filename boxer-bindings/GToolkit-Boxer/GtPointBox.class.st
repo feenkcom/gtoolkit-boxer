@@ -1,7 +1,7 @@
 Class {
 	#name : #GtPointBox,
 	#superclass : #GtExternalLibraryBox,
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #converting }

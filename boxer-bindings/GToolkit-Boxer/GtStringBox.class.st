@@ -5,7 +5,7 @@ Allows developers to pass and receive strings from Rust libraries.
 Class {
 	#name : #GtStringBox,
 	#superclass : #GtExternalLibraryBox,
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #'private - ffi' }

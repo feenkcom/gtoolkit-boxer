@@ -5,7 +5,7 @@ Class {
 		'MAX',
 		'MIN'
 	],
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #'class initialization' }

@@ -1,7 +1,7 @@
 Class {
 	#name : #GtPointBoxI32,
 	#superclass : #GtPointBox,
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #'private - ffi' }

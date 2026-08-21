@@ -5,7 +5,7 @@ Class {
 		'externalAddress',
 		'library'
 	],
-	#category : #'GToolkit-Boxer-New'
+	#category : #'GToolkit-Boxer-Core'
 }
 
 { #category : #accessing }

@@ -6,7 +6,7 @@ Class {
 
 { #category : #'library path' }
 GtBoxerExternalObject class >> ffiLibrary [
-	^ GtBoxerLibrary
+	^ self subclassResponsibility
 ]
 
 { #category : #finalization }
@@ -127,7 +127,7 @@ GtBoxerExternalObject class >> warning: aMessageBlock [
 
 { #category : #'library path' }
 GtBoxerExternalObject >> ffiLibrary [
-	^ self class ffiLibrary
+	^ self class ffiLibrary asFFILibrary
 ]
 
 { #category : #initialization }
@@ -154,8 +154,8 @@ GtBoxerExternalObject >> release [
 GtBoxerExternalObject >> transferOwnership [
 	| newCopy |
 	
-	newCopy := self class
-		fromHandle: self getHandle copy.
+	newCopy := self shallowCopy 
+		setHandle: self getHandle copy.
 	self getHandle beNull.
 	^ newCopy
 ]
