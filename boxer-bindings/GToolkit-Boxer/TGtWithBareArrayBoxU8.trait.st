@@ -149,11 +149,13 @@ TGtWithBareArrayBoxU8 >> newArrayU8FromBitmap: aBitmap during: aBlock [
 	"Create an ArrayU8 from a given Bitmap for duration of a block.
 	Please note that the Bitmap is not copied, therefore we pin it for the
 	duration of aBlock"
-	
-	^ self
+
+	| wasPinned |
+	wasPinned := aBitmap pinInMemory.
+	^ [ self
 		unsafeNewArrayU8FromData: aBitmap
 		length: aBitmap size * 4
-		during: aBlock
+		during: aBlock ] ensure: [ aBitmap setPinnedInMemory: wasPinned ]
 ]
 
 { #category : #'api - array u8' }
