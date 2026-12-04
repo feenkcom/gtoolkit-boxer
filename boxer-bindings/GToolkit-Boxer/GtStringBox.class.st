@@ -78,5 +78,5 @@ GtStringBox >> string [
 		externalArrayFromHandle: self privateGetData getHandle
 		type: FFIUInt8
 		size: aLength "a zero byte is at aLength + 1, we ignore it"
-		during: [ :anExternalArray | ZnCharacterEncoder utf8 decodeBytes: anExternalArray ])
+		during: [ :anExternalArray |  anExternalArray utf8Decoded ])
 ]
