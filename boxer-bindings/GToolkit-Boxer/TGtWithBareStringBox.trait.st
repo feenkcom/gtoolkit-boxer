@@ -116,6 +116,11 @@ TGtWithBareStringBox >> primStringCreateFromData: anExternalAddress size: aSize 
 ]
 
 { #category : #'private - string box' }
+TGtWithBareStringBox >> primStringCreateFromUnicodeString: aUnicodeString size: aSize [
+	^ self ffiBareCall: #(void* boxer_string_from_utf8_buffer(void* aUnicodeString, size_t aSize))
+]
+
+{ #category : #'private - string box' }
 TGtWithBareStringBox >> primStringCreateFromWideString: aWideString size: aSize [
 	^ self ffiBareCall: #(void* boxer_string_from_wide_string(void* aWideString, size_t aSize))
 ]
@@ -145,10 +150,14 @@ TGtWithBareStringBox >> primStringHandleFromByteArray: aByteArray [
 
 { #category : #'private - string box' }
 TGtWithBareStringBox >> primStringHandleFromString: aString [
-	"Create a StringBox from a given String and return an ExternalData handle"
-	^ aString isByteString
-		ifTrue: [ self primStringCreateFromByteString: aString size: aString size ]
-		ifFalse: [ self primStringCreateFromWideString: aString size: aString size ]
+	"Create a StringBox from a given String and return an ExternalData handle.
+	StringBox owns its string and makes a copy, so we don't need to pin the string"
+
+	^ aString isUnicodeString
+		ifTrue: [ self primStringCreateFromUnicodeString: aString size: aString byteSize ]
+		ifFalse: [ aString isByteString
+				ifTrue: [ self primStringCreateFromByteString: aString size: aString size ]
+				ifFalse: [ self primStringCreateFromWideString: aString size: aString size ] ]
 ]
 
 { #category : #'private - string box' }
