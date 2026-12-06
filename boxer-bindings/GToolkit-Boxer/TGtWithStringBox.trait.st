@@ -116,6 +116,11 @@ TGtWithStringBox >> primStringCreateFromData: anExternalAddress size: aSize [
 ]
 
 { #category : #'private - string box' }
+TGtWithStringBox >> primStringCreateFromUnicodeString: aUnicodeString size: aSize [
+	^ self ffiCall: #(void* boxer_string_from_utf8_buffer(void* aUnicodeString, size_t aSize))
+]
+
+{ #category : #'private - string box' }
 TGtWithStringBox >> primStringCreateFromWideString: aWideString size: aSize [
 	aWideString pinInMemory.
 	^ self
@@ -160,12 +165,12 @@ TGtWithStringBox >> primStringHandleFromByteArray: aByteArray [
 TGtWithStringBox >> primStringHandleFromString: aString [
 	"Create a StringBox from a given String and return an ExternalData handle"
 	| wasPinned |
-
 	wasPinned := aString isPinnedInMemory.
-	^ [
-		aString isByteString
-			ifTrue: [ self primStringCreateFromByteString: aString size: aString size ]
-			ifFalse: [ self primStringCreateFromWideString: aString size: aString size ] ]
+	^ [ aString isUnicodeString
+		ifTrue: [ self primStringCreateFromUnicodeString: aString size: aString byteSize ]
+		ifFalse: [ aString isByteString
+				ifTrue: [ self primStringCreateFromByteString: aString size: aString size ]
+				ifFalse: [ self primStringCreateFromWideString: aString size: aString size ] ] ]
 		ensure: [ aString setPinnedInMemory: wasPinned ]
 ]
 
